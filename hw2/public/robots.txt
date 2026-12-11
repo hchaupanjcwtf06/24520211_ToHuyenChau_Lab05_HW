@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /llms.txt
+Allow: /robots.txt
+Disallow: /api/
+Disallow: /auth/
+
+# Advisory crawling policy only. Authentication and authorization are enforced by the server.

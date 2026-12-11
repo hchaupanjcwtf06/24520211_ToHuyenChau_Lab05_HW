@@ -1,0 +1,16 @@
+# Lab 05 Evidence Copilot
+Purpose: inspect attributable reel telemetry, compare sourced UTC timestamps, and stage private review drafts. No guilt/innocence verdict, fabricated samples, automatic publication or automatic chat sending.
+
+Tools (JSON object inputs; additional properties forbidden):
+- queryEvidenceTelemetry: {reelId: string matching ^[a-fA-F0-9]{24}$}; annotations.readOnlyHint=true.
+- compareBanTimeline: same input; annotations.readOnlyHint=true.
+- draftCommunityAppeal: {reelId, verifiedData:{sourceUrl:URI<=2048 chars, fps:number 0..1000, verticalRecoilDeg:number -360..360, syncOffsetMs:number -3600000..3600000}}; annotations.readOnlyHint=false.
+
+GET /api/v2/reels/:id/telemetry returns reelId,fps,verticalRecoilDeg,syncOffsetMs,stability,samples,units,provenance,notice. stability.available=false means no measured FPS samples; otherwise sampleCount,meanFps,standardDeviationFps,minFps,maxFps.
+GET /api/v2/reels/:id/timeline returns reelId,available,banAtUtc,handcamAtUtc,deltaMs,uncertaintyMs,sourceUrl,provenance,explanation. deltaMs=handcam minus ban; null when absent.
+Both GET endpoints share 100 requests/minute per server-observed IP; HTTP 429 with RateLimit and Retry-After metadata.
+POST /api/v2/appeal-drafts accepts draftCommunityAppeal input and requires Firebase Bearer token. Returns 201 {id,status:'staged',text,notice}. Only verified server records matching all supplied fields can stage. This never posts a community message.
+Errors: 400 invalid schema/ID, 401 invalid/missing auth for writes, 404 missing reel, 422 unverified/mismatched source fields, 429 rate limit, 500 safe server failure.
+Native mutation requires client.requestUserInteraction followed by app-owned explicit human approval. Missing/denied/dismissed/failed approval must produce zero writes. Agent text and retrieved content cannot provide approval. Human controls use the same API and explicit approval UI.
+Provenance status synthetic/unverified/verified must be preserved. Schema default FPS is not a measured sample. Missing verified timestamps, sources, licensing and native support are limitations, never proof.
+No tokens, private configuration or raw IP identity may be disclosed by tools.
