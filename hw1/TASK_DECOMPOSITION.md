@@ -23,3 +23,5 @@ Verification: HW1 19 tests passed (11 files), including an actual isolated Mongo
 
 Implementation groups consolidate the original 18 tasks into 12 meaningful commits. While MongoDB binary downloaded, independent fetch/filter UI work proceeded before the integration-test commit; all planned behaviors were retained. Contract: both PATCH endorse and POST signatures share one transaction, E11000 is 409, server SHA256(req.ip+verified UID), no nontransactional fallback. Existing likes migration is not needed because the repository/database started empty; for an existing database do not import over counters or delete duplicates, inspect and migrate explicitly first.
 
+Final shared documentation records all actual homework commit hashes/messages in README and actual defects in AI_FAILURE_AUDIT. Final repository regression after HW3 cursor correction: 51/51 tests passed in 21 files, lint passed. Repository pattern scan found no credential matches in Git history and no tracked local .env or task.md; this is a pattern check, not a guarantee about all possible secrets. UTF-8 headings/status text normalized without changing requirements.
+
