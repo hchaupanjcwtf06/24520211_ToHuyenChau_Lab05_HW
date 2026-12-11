@@ -31,3 +31,7 @@ Current credentials are accepted by Firebase/Pusher; local replica set is ready.
 
 Render deployment preparation: server origin defaults to documented RENDER_EXTERNAL_URL when CLIENT_ORIGIN is absent; explicit origins are whitespace-trimmed. Added a regression that allows the deployment origin and does not grant CORS to an unrelated origin. This accompanies the HW3 single-service hosting configuration; local env and credentials stay unchanged.
 
+
+Production follow-up: Production completion, 2026-12-11: https://lab05-24520211-hw.onrender.com is live on Render Free/Singapore with MongoDB Atlas, Firebase and Pusher. Deploy dep-dce0v259fdbs73b5o3i0 runs application commit 3d94f7cdf27b3eb6b544fbbd9032689ca98a98d5. Firebase authorized domains includes the actual hostname. Admin credentials use the provider secret file; secrets remain outside Git. No mutation targeted ai-clinic and no paid service was created.
+
+Hosted Atlas transactions passed with real verified Firebase ID tokens: eight parallel same-voter endorsements produced one success/seven conflicts; cross-alias duplicate rejected, second voter succeeded, final counter two. Invalid token returned 401. Synthetic fixtures remain explicitly labeled; temporary test users/reel/signatures were removed. Full final code suite: 52/52, lint and build passed. These actual checks supersede earlier hosting/credential blockers; human Google popup and permitted measured source media/FPS/CLS remain pending.
