@@ -1,4 +1,4 @@
-# HW2 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Evidence copilot
+# HW2 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Evidence copilot
 
 Source: supplied task.md section 3 (PDF unavailable pending user input). Update this file in every implementation commit. Reuse HW1 services; keep HW2 code in hw2. No screenshots.
 
@@ -6,7 +6,7 @@ Source: supplied task.md section 3 (PDF unavailable pending user input). Update 
 - [x] 02 UTC timeline comparison and unavailable records (HW2-02).
 - [x] 03 Strict JSON/Zod schemas for exact three tools (HW2-03).
 - [x] 04 Read-only telemetry/timeline registrations (HW2-04/05).
-- [ ] 05 Server enforced 100 requests/minute limiter (HW2-06).
+- [x] 05 Server enforced 100 requests/minute limiter (HW2-06).
 - [ ] 06 Canonical record validation and draft staging (HW2-07).
 - [ ] 07 Fail-closed explicit consent for mutation (HW2-08).
 - [ ] 08 Native registration lifecycle, cleanup and fallback (HW2-09).
