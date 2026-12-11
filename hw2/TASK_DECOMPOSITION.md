@@ -1,8 +1,8 @@
-# HW2 — Evidence copilot
+# HW2 â€” Evidence copilot
 
 Source: supplied task.md section 3 (PDF unavailable pending user input). Update this file in every implementation commit. Reuse HW1 services; keep HW2 code in hw2. No screenshots.
 
-- [ ] 01 Telemetry read endpoint and pure metrics (HW2-01).
+- [x] 01 Telemetry read endpoint and pure metrics (HW2-01).
 - [ ] 02 UTC timeline comparison and unavailable records (HW2-02).
 - [ ] 03 Strict JSON/Zod schemas for exact three tools (HW2-03).
 - [ ] 04 Read-only telemetry/timeline registrations (HW2-04/05).
