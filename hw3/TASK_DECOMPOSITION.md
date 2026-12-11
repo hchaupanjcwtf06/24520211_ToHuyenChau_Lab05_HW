@@ -1,11 +1,11 @@
-# HW3 — Multi-room realtime chat
+# HW3 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Multi-room realtime chat
 
 Source: supplied task.md section 4 (PDF unavailable pending user input). Update this file per implementation commit. Shared HW1 auth, HW2 tools; HW3 code stays in hw3. No screenshots.
 
-- [ ] 01 Two allowed rooms and pure deduplicating reducer (HW3-01).
-- [ ] 02 Validated message model, identity and indexes (HW3-02).
-- [ ] 03 Modular Google authentication UI/session integration (HW3-03).
-- [ ] 04 Bearer guard and scoped history API (HW3-04/05).
+- [x] 01 Two allowed rooms and pure deduplicating reducer (HW3-01).
+- [x] 02 Validated message model, identity and indexes (HW3-02).
+- [x] 03 Modular Google authentication UI/session integration (HW3-03).
+- [x] 04 Bearer guard and scoped history API (HW3-04/05).
 - [ ] 05 Authenticated creation and private Pusher authorization (HW3-06/07).
 - [ ] 06 Scoped insert-only Change Stream fanout (HW3-08).
 - [ ] 07 Single-watcher recovery and shutdown (HW3-09).
