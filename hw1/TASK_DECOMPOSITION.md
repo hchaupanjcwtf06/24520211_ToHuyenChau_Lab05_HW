@@ -29,3 +29,5 @@ Final shared documentation records all actual homework commit hashes/messages in
 
 Current credentials are accepted by Firebase/Pusher; local replica set is ready. Google provider initialization and authorized local domains checked; human Google popup completion, media and hosting/native integration remain pending. Existing 51-test suite, lint and build pass. See root README for exact current live-check results rather than treating the initial credential blockers above as current.
 
+Render deployment preparation: server origin defaults to documented RENDER_EXTERNAL_URL when CLIENT_ORIGIN is absent; explicit origins are whitespace-trimmed. Added a regression that allows the deployment origin and does not grant CORS to an unrelated origin. This accompanies the HW3 single-service hosting configuration; local env and credentials stay unchanged.
+

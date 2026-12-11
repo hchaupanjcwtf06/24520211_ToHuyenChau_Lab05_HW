@@ -12,6 +12,8 @@ Specification is the supplied local `task.md`, intentionally untracked. Original
 
 Follow-up after the user supplied service configuration: one additional substantive HW1 commit adds a persistent local replica-set launcher adapted from the user's existing Exercise 3 and records real integration checks. All original 39 commits are preserved; total is now 40 (HW1 13, HW2 12, HW3 13, shared 2). The initial-delivery ledger below preserves its original hashes; the follow-up commit is identified by `chore(hw1): adapt supplied services and verify live integrations`.
 
+Subsequent deployment-request preparation adds `chore(hw3): prepare single-origin Render deployment`, preserving all earlier commits: 41 total (HW1 13, HW2 12, HW3 14, shared 2). Creating a hosting service and production verification remain pending the requested account credentials.
+
 ## Run locally
 
 Requires Node 22.12+ and a MongoDB replica set (local or Atlas); transactions and Change Streams require a replica set. Standalone MongoDB is insufficient and there is no silent transaction fallback.
@@ -86,7 +88,7 @@ Executed on the final integrated application:
 
 - `npm run build`: passed (upstream Zod comment-annotation warnings only).
 - `npm run lint`: passed.
-- `npm test -- --reporter=dot`: 51 tests passed in 21 files. HW1 19; HW2 18; HW3 14. Final full-suite rerun includes the compound-history-cursor regression.
+- `npm test -- --reporter=dot`: 52 tests passed in 21 files after deployment-origin preparation. HW1 20; HW2 18; HW3 14. Full-suite rerun includes compound-history-cursor and Render-origin regressions.
 - Real isolated MongoDB replica-set tests: duplicate/concurrent endorsement invariants, rollback and aliases; 25 persisted chat messages yielded 25 unique correctly scoped insert events with Pusher transport mocked.
 - Headless local Chrome at 390x844 with synthetic records: axe WCAG A/AA checks found zero violations in Reels, Copilot and unauthenticated Chat fallback; no horizontal overflow or uncaught page errors. No screenshots were taken.
 - Registration/consent, lifecycle cleanup, room switching, stale fetch/history responses and 25-message stable socket-factory behavior are automated checks with mocked browser/Pusher boundaries, not real network socket counts.
@@ -104,7 +106,9 @@ At initial delivery, external checks were pending. The following follow-up measu
 
 Still pending: human Google popup completion, Atlas/hosting deployment and production checks, measured video 60fps/CLS, native WebMCP mutation and licensed source footage/full measured timeline. There is no deployed URL. No screenshot or evidence-report artifacts were created.
 
-Deployment blueprint is `hw3/render.yaml`: import from repo root, set the API and static frontend environment values, configure HTTPS origins, Firebase authorized domains and server Admin secret file, then run the real integration checks above. Hosting access was not provided, so the blueprint was prepared but not deployed. Follow each decomposition's explicit blockers; implementation checkboxes do not assert that external acceptance checks passed.
+Deployment blueprint is `hw3/render.yaml`: one free-plan Render Node service builds React and serves it with Express at the same HTTPS origin. Use build `npm ci --include=dev && npm run build` and start `npm run server`, Node 22, health `/health`, Singapore region. Automatic deploy is disabled so the selected commit is deployed deliberately. Set Atlas MONGODB_URI and the existing Firebase/Pusher server/public variables; omit local PORT, MONGOD_BIN, CLIENT_ORIGIN and VITE_API_BASE_URL. Express uses the Render external URL as its default allowed origin; explicit CLIENT_ORIGIN still overrides it. Upload the existing Admin JSON as Render Secret File firebase-admin.json and point GOOGLE_APPLICATION_CREDENTIALS to /etc/secrets/firebase-admin.json. Add the final Render hostname to Firebase authorized domains and permit the hosting service's outbound IPs in Atlas. Then seed the dedicated HW database and execute the real production checks above.
+
+For agent-driven deployment, `.env.deploy` (ignored) holds RENDER_API_KEY and the Atlas MONGODB_URI separately from the working local `.env`. No Render token or database credential belongs in this README, YAML or browser bundle. Source preparation and local checks are complete; service creation/deployment remains pending until the hosting API credential and Atlas connection string are supplied. No production URL has been created or claimed. Follow each decomposition's explicit blockers; implementation checkboxes do not assert external acceptance passed.
 
 The audit records actual defects, exact corrections and verification, including optional telemetry validation, native registration cleanup, stream recovery, test readiness, Pusher initialization, deployment origins/environment and text encoding.
 

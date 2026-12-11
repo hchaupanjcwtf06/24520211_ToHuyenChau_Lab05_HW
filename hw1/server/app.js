@@ -13,7 +13,7 @@ import {createChatRouter} from '../../hw3/server/router.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 export function createApp({pusher=null,authenticate=verifyFirebaseToken,models={EvidenceReel,AppealSignature,Message},production=false}={}){
  const app=express();app.disable('x-powered-by');app.set('trust proxy',process.env.TRUSTED_PROXIES?.split(',').filter(Boolean)||false);
- const origins=(process.env.CLIENT_ORIGIN||'http://127.0.0.1:5173').split(',');
+ const origins=(process.env.CLIENT_ORIGIN||process.env.RENDER_EXTERNAL_URL||'http://127.0.0.1:5173').split(',').map(origin=>origin.trim());
  app.use(cors({origin:(origin,callback)=>callback(null,!origin||origins.includes(origin))}));
  app.use(express.json({limit:'32kb'}));app.use(express.urlencoded({extended:false,limit:'8kb'}));
  app.get('/health',(_req,res)=>res.json({status:'ok',realtimeConfigured:Boolean(pusher)}));

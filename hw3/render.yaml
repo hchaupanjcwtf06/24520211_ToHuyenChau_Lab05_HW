@@ -1,17 +1,26 @@
-# Import this blueprint from the repository root. No deployment has been run.
+# Blueprint path: hw3/render.yaml; repository root is the build directory.
+# One service hosts the React build and Express API at the same HTTPS origin.
 services:
   - type: web
-    name: lab05-api
+    name: lab05-24520211-hw
     runtime: node
-    buildCommand: npm ci
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run server
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: '22'
       - key: MONGODB_URI
         sync: false
       - key: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/secrets/firebase-admin.json
+      - key: FIREBASE_PROJECT_ID
         sync: false
       - key: PUSHER_APP_ID
         sync: false
@@ -20,20 +29,6 @@ services:
       - key: PUSHER_SECRET
         sync: false
       - key: PUSHER_CLUSTER
-        sync: false
-      - key: CLIENT_ORIGIN
-        sync: false
-  - type: web
-    name: lab05-web
-    runtime: static
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_BASE_URL
         sync: false
       - key: VITE_FIREBASE_API_KEY
         sync: false
