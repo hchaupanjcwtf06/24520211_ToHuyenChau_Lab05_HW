@@ -33,7 +33,12 @@ export default function Copilot() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [confirmation, setConfirmation] = useState(null);
-  const confirmHuman = useCallback(payload => new Promise(resolve => setConfirmation({ payload, resolve })), []);
+  const confirming = useRef(false);
+  const confirmHuman = useCallback(payload => {
+    if (confirming.current) return Promise.resolve(false);
+    confirming.current = true;
+    return new Promise(resolve => setConfirmation({ payload, resolve: approved => { confirming.current = false; resolve(approved); } }));
+  }, []);
   const capability = useCopilotTools(api, confirmHuman);
   async function run(action) {
     setError(''); setBusy(true);
@@ -62,11 +67,11 @@ export default function Copilot() {
     <p role="status">{capability}</p>
     <p>Read recorded metrics and source timestamps. Missing data stays unavailable. Drafts are private and never send chat messages.</p>
     <label htmlFor="copilot-reel">Reel ID (24 hexadecimal characters)</label>
-    <input id="copilot-reel" value={reelId} onChange={event => { setReelId(event.target.value); setTelemetry(null); }} maxLength={24} autoComplete="off" />
+    <input id="copilot-reel" disabled={busy || Boolean(confirmation)} value={reelId} onChange={event => { setReelId(event.target.value); setTelemetry(null); }} maxLength={24} autoComplete="off" />
     <div className="copilot-actions">
-      <button disabled={busy} onClick={() => run('telemetry')}>Inspect telemetry</button>
-      <button disabled={busy} onClick={() => run('timeline')}>Compare timeline</button>
-      <button disabled={busy || !user} onClick={stage}>Preview private appeal draft</button>
+      <button disabled={busy || Boolean(confirmation)} onClick={() => run('telemetry')}>Inspect telemetry</button>
+      <button disabled={busy || Boolean(confirmation)} onClick={() => run('timeline')}>Compare timeline</button>
+      <button disabled={busy || Boolean(confirmation) || !user} onClick={stage}>Preview private appeal draft</button>
     </div>
     {!user && <p>Sign in to stage private drafts.</p>}
     {busy && <p role="status">Loading…</p>}

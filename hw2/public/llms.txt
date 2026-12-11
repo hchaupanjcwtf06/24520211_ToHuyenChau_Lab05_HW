@@ -6,7 +6,7 @@ Tools (JSON object inputs; additional properties forbidden):
 - compareBanTimeline: same input; annotations.readOnlyHint=true.
 - draftCommunityAppeal: {reelId, verifiedData:{sourceUrl:URI<=2048 chars, fps:number 0..1000, verticalRecoilDeg:number -360..360, syncOffsetMs:number -3600000..3600000}}; annotations.readOnlyHint=false.
 
-GET /api/v2/reels/:id/telemetry returns reelId,fps,verticalRecoilDeg,syncOffsetMs,stability,samples,units,provenance,notice. stability.available=false means no measured FPS samples; otherwise sampleCount,meanFps,standardDeviationFps,minFps,maxFps.
+GET /api/v2/reels/:id/telemetry returns reelId,fps,fpsMeasured,fpsBasis,verticalRecoilDeg,syncOffsetMs,stability,samples,units,provenance,notice. fpsMeasured=false explicitly identifies schema default or unverified FPS metadata. stability.available=false means no measured FPS samples; otherwise sampleCount,meanFps,standardDeviationFps,minFps,maxFps.
 GET /api/v2/reels/:id/timeline returns reelId,available,banAtUtc,handcamAtUtc,deltaMs,uncertaintyMs,sourceUrl,provenance,explanation. deltaMs=handcam minus ban; null when absent.
 Both GET endpoints share 100 requests/minute per server-observed IP; HTTP 429 with RateLimit and Retry-After metadata.
 POST /api/v2/appeal-drafts accepts draftCommunityAppeal input and requires Firebase Bearer token. Returns 201 {id,status:'staged',text,notice}. Only verified server records matching all supplied fields can stage. This never posts a community message.
