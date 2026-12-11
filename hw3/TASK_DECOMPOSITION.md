@@ -7,7 +7,7 @@ Source: supplied task.md section 4 (PDF unavailable pending user input). Update 
 - [x] 03 Modular Google authentication UI/session integration (HW3-03).
 - [x] 04 Bearer guard and scoped history API (HW3-04/05).
 - [x] 05 Authenticated creation and private Pusher authorization (HW3-06/07).
-- [ ] 06 Scoped insert-only Change Stream fanout (HW3-08).
+- [x] 06 Scoped insert-only Change Stream fanout (HW3-08).
 - [ ] 07 Single-watcher recovery and shutdown (HW3-09).
 - [ ] 08 Stable realtime hook and history reconciliation (HW3-10/11).
 - [ ] 09 Accessible composer, message UI and consent actions (HW3-12/13).
