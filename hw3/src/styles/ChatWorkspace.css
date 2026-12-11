@@ -5,3 +5,16 @@
 .chat-messages li { margin: .75rem 0; padding: 1rem; border-radius: .5rem; background: #161f30; color: #f8fafc; overflow-wrap: anywhere; }
 .chat-messages p { white-space: pre-wrap; }
 .chat-workspace textarea { display: block; width: 100%; box-sizing: border-box; }
+.chat-workspace-container { container-type: inline-size; container-name: chatWorkspace; }
+.chat-workspace nav[hidden] { display: none; }
+.chat-workspace button, .chat-workspace textarea { min-height: 44px; min-width: 44px; font: inherit; }
+.chat-workspace button { cursor: pointer; padding: .65rem; background: #161f30; color: #f8fafc; border: 1px solid #718096; border-radius: .35rem; }
+.chat-workspace button[aria-current] { outline: 3px solid #1575bc; outline-offset: 2px; }
+.chat-workspace :focus-visible { outline: 3px solid #cf8100; outline-offset: 3px; }
+.chat-workspace button:disabled { cursor: default; }
+.chat-workspace form { margin-top: 1rem; }
+@container chatWorkspace (max-width: 600px) {
+  .chat-workspace { grid-template-columns: minmax(0, 1fr); }
+  .chat-workspace nav { padding-block: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .chat-workspace *, .chat-workspace *::before, .chat-workspace *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

@@ -1,4 +1,4 @@
-﻿import { useReducer, useState } from 'react';
+import { useReducer, useRef, useState } from 'react';
 import ChatSession from './ChatSession.jsx';
 import { chatReducer, initialChatState } from './chatReducer.js';
 import { ROOMS } from '../shared/rooms.js';
@@ -11,6 +11,8 @@ function ActiveChat({ session }) {
   const [text, setText] = useState('');
   const [pending, setPending] = useState(false);
   const [sendError, setSendError] = useState('');
+  const [drawerOpen, setDrawerOpen] = useState(true);
+  const drawerToggle = useRef(null);
   async function send(event) {
     event.preventDefault();
     if (!text.trim() || pending) return;
@@ -25,7 +27,7 @@ function ActiveChat({ session }) {
     finally { setPending(false); }
   }
   return <div className="chat-workspace-container"><div className="chat-workspace">
-    <nav aria-label="Chat rooms">{ROOMS.map((item) => <button type="button" key={item.id} aria-current={room.id === item.id ? 'page' : undefined} onClick={() => { dispatch({ type: 'select', roomId: item.id }); setText(''); setSendError(''); }}>{item.name}<small>{item.subtitle}</small></button>)}</nav>
+    <aside><button ref={drawerToggle} type="button" aria-expanded={drawerOpen} aria-controls="chat-room-drawer" onClick={() => setDrawerOpen((value) => !value)}>{drawerOpen ? 'Hide rooms' : 'Show rooms'}</button><nav id="chat-room-drawer" aria-label="Chat rooms" hidden={!drawerOpen}>{ROOMS.map((item) => <button type="button" key={item.id} aria-current={room.id === item.id ? 'page' : undefined} onClick={() => { dispatch({ type: 'select', roomId: item.id }); setText(''); setSendError(''); drawerToggle.current?.focus(); }}>{item.name}<small>{item.subtitle}</small></button>)}</nav></aside>
     <section aria-label={room.name}>
       <h2>{room.name}</h2><p>{room.subtitle}</p>
       {!feed.realtimeAvailable && <p role="status">Realtime service is not configured. History and manual refresh remain available.</p>}
