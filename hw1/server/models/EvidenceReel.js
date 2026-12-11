@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 const finite = {validator:Number.isFinite,message:'Must be finite'};
-const optionalNumber = {type:Number,validate:finite,default:null};
+const optionalNumber = {type:Number,validate:{validator:v=>v===null||Number.isFinite(v),message:'Must be finite or unavailable'},default:null};
 const schema = new mongoose.Schema({
  title:{type:String,required:true,trim:true,maxLength:200},
  videoUrl:{type:String,default:'',validate:{validator:v=>!v||/^https?:\/\//.test(v),message:'HTTP(S) media URL required'}},
