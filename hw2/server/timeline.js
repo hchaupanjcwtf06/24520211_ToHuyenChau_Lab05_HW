@@ -1,4 +1,5 @@
 function utc(value) {
+  if (value instanceof Date) value = value.toISOString();
   if (!value || !/(Z|[+-]\d{2}:\d{2})$/i.test(String(value))) return null;
   const ms = Date.parse(value);
   return Number.isFinite(ms) ? { iso: new Date(ms).toISOString(), ms } : null;

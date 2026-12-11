@@ -2,7 +2,7 @@ const number = value => typeof value === 'number' && Number.isFinite(value) ? va
 
 export function telemetryFor(reel) {
   const samples = (reel.telemetrySamples ?? []).map(sample => ({
-    timeMs: number(sample.timeMs), fps: number(sample.fps),
+    timeMs: number(sample.timestampMs ?? sample.timeMs), fps: number(sample.fps),
     frameDeltaMs: number(sample.frameDeltaMs),
   })).filter(sample => sample.timeMs !== null);
   const measured = samples.map(sample => sample.fps).filter(value => value !== null);
