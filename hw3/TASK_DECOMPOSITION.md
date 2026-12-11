@@ -10,7 +10,7 @@ Source: supplied task.md section 4 (PDF unavailable pending user input). Update 
 - [x] 06 Scoped insert-only Change Stream fanout (HW3-08).
 - [x] 07 Single-watcher recovery and shutdown (HW3-09).
 - [x] 08 Stable realtime hook and history reconciliation (HW3-10/11).
-- [ ] 09 Accessible composer, message UI and consent actions (HW3-12/13).
+- [x] 09 Accessible composer, message UI and consent actions (HW3-12/13).
 - [ ] 10 Container drawer, keyboard/focus and motion/contrast (HW3-14/15).
 - [ ] 11 Auth/isolation/recovery/socket lifecycle tests (HW3-16).
 - [ ] 12 Production runtime/deployment config, final checks/docs/audit (HW3-17/18/19).
@@ -19,3 +19,4 @@ Acceptance: two isolated rooms, server-derived identity, protected history/write
 
 Blockers: Atlas/replica set, Firebase, Pusher, authorized hosting/test accounts pending. Deployment cannot be marked complete without real access and verification.
 Implementation: history and message creation routes share the verified identity guard; channel authorization allows only the two private rooms.
+Agent mutation contract: only HW2 three required tools; drafts remain staged and never auto-send chat. No prior sendSupportMessage exists to preserve.

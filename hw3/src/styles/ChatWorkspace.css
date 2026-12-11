@@ -1,0 +1,7 @@
+.chat-workspace { display: grid; gap: 1rem; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); }
+.chat-workspace nav { display: flex; flex-direction: column; gap: .5rem; }
+.chat-workspace small { display: block; }
+.chat-messages { list-style: none; padding: 0; }
+.chat-messages li { margin: .75rem 0; padding: 1rem; border-radius: .5rem; background: #161f30; color: #f8fafc; overflow-wrap: anywhere; }
+.chat-messages p { white-space: pre-wrap; }
+.chat-workspace textarea { display: block; width: 100%; box-sizing: border-box; }
