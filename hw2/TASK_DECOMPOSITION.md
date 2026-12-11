@@ -2,6 +2,8 @@
 
 Final shared repository check: 51 tests passed in 21 files; ESLint and production build passed. Actual grouped commit hashes/messages and unresolved external checks are recorded in the single root README; actual defects are in the single root AI_FAILURE_AUDIT. This homework has 12 substantive implementation commits including the deployment-origin correction.
 
+Supplied-configuration follow-up: actual Firebase-authenticated synthetic draft request was rejected with HTTP 422 by the canonical verification boundary. Existing 18 HW2 tests remain passing. Credentials are now available for local services; native browser consent, genuinely sourced complete metrics and deployment remain pending. Live-check temporary users/data were cleaned; no source verification or native success is inferred.
+
 Source: supplied task.md section 3 (PDF unavailable pending user input). Update this file in every implementation commit. Reuse HW1 services; keep HW2 code in hw2. No screenshots.
 
 - [x] 01 Telemetry read endpoint and pure metrics (HW2-01).

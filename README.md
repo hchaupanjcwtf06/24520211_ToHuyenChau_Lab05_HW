@@ -10,6 +10,8 @@
 
 Specification is the supplied local `task.md`, intentionally untracked. Original PDF was unavailable for direct comparison. User confirmed no completed Exercises existed and authorized building the missing foundations. Original 52 planned batches were consolidated into 37 genuine homework commits: HW1 12, HW2 12, HW3 13, plus two shared planning/final documentation commits (39 total). The additional HW3 fix prevents history pagination from losing messages with identical timestamps. Every homework batch updates its own decomposition; no empty commits or rewritten history. At least two foundation commits satisfy the supplied Sprint 1 atomic-commit instruction.
 
+Follow-up after the user supplied service configuration: one additional substantive HW1 commit adds a persistent local replica-set launcher adapted from the user's existing Exercise 3 and records real integration checks. All original 39 commits are preserved; total is now 40 (HW1 13, HW2 12, HW3 13, shared 2). The initial-delivery ledger below preserves its original hashes; the follow-up commit is identified by `chore(hw1): adapt supplied services and verify live integrations`.
+
 ## Run locally
 
 Requires Node 22.12+ and a MongoDB replica set (local or Atlas); transactions and Change Streams require a replica set. Standalone MongoDB is insufficient and there is no silent transaction fallback.
@@ -25,6 +27,8 @@ npm run dev
 
 Open http://127.0.0.1:5173. The API defaults to port 3001. Seed is repeatable, uses `$setOnInsert`, preserves existing counters and inserts two explicitly synthetic records without invented media or measurements. No initial user messages are invented. Use the Reels, Copilot and Chat controls to switch views; rooms are selected inside Chat.
 
+Local managed alternative: set MONGOD_BIN to an installed `mongod` executable and use the example URI `mongodb://127.0.0.1:27021/lab05_24520211_hw?replicaSet=lab05hw`, then run `npm run dev:full` to start the dedicated database, API and Vite together. Run `npm run seed` in another terminal once. `npm run db` starts just this replica set. Local database files persist in ignored `.local-data/mongo`. The launcher only manages 127.0.0.1:27021/lab05hw, leaving the existing standalone MongoDB service on 27017 intact. With Atlas or another replica set, use the separate seed/server/dev commands instead. The launcher and development process lifecycle adapt existing Exercise 3 code found under the user's Lab06/Lab05 directory rather than replacing working database routines.
+
 `npm run build` creates `dist`; set NODE_ENV to production and run `npm run server` to serve the compiled app and public machine documents with SPA fallback. In PowerShell, set it using `$env:NODE_ENV='production'`. `npm run preview` previews frontend assets only; run the API separately when testing production output. Configure VITE_API_BASE_URL for a separate API host (the preview server does not proxy it).
 
 ## Environment and services
@@ -32,6 +36,7 @@ Open http://127.0.0.1:5173. The API defaults to port 3001. Seed is repeatable, u
 | Variable | Purpose |
 | --- | --- |
 | MONGODB_URI | Server-only replica-set/Atlas URI; configure database/network access |
+| MONGOD_BIN | Optional installed mongod executable for the dedicated local db/dev:full launcher; not used by Atlas/production server |
 | PORT / CLIENT_ORIGIN | Server port / comma-separated allowed browser origins |
 | TRUSTED_PROXIES | Known proxy IPs/CIDRs only; blank leaves trust proxy disabled |
 | GOOGLE_APPLICATION_CREDENTIALS | Absolute path to Firebase Admin credential file outside repo, or use hosting workload identity |
@@ -86,7 +91,18 @@ Executed on the final integrated application:
 - Headless local Chrome at 390x844 with synthetic records: axe WCAG A/AA checks found zero violations in Reels, Copilot and unauthenticated Chat fallback; no horizontal overflow or uncaught page errors. No screenshots were taken.
 - Registration/consent, lifecycle cleanup, room switching, stale fetch/history responses and 25-message stable socket-factory behavior are automated checks with mocked browser/Pusher boundaries, not real network socket counts.
 
-Not measured or completed: real Firebase login, Atlas/Pusher integration, 25-message real WebSocket connection count, authenticated Lighthouse >=95, actual 60fps/CLS, 599/600/601px authenticated drawer browser measurements, native WebMCP mutation, licensed source footage/full measured timeline, deployment. These require the user's service configuration, data and/or supported browser. There is no deployed URL. No screenshot or evidence-report artifacts were created.
+At initial delivery, external checks were pending. The following follow-up measurements supersede the local Firebase/Pusher/socket/drawer/Lighthouse blockers, without implying production deployment:
+
+- Supplied Pusher credentials returned HTTP 200. Firebase Admin credential access and Auth administration succeeded. The copied relative credential path was repaired locally to the existing matching service-account file outside this repo; no credential was copied into Git.
+- Existing MongoDB 27017 is standalone. A separate installed MongoDB 8.3 replica set on 27021/database lab05_24520211_hw was started, indexes initialized, synthetic records seeded, Change Stream watching, and /health returned realtimeConfigured true.
+- Two temporary Firebase users signed in through real Firebase custom-token exchange; the app server verified their real Firebase ID tokens. Invalid tokens returned 401. Google provider initialization returned 200 and localhost/127.0.0.1 are authorized domains. Human Google popup completion was not tested and is not implied by custom-token success.
+- Eight simultaneous same-voter HTTP endorsements produced one 200 and seven 409 responses; cross-alias duplicate returned 409, a second authenticated voter succeeded, and the real Mongo counter was 2. A synthetic appeal draft was rejected with 422.
+- Two isolated Chrome contexts received all 25 actual persisted messages through the real Pusher service and private-channel authorization (200), without refresh. After StrictMode settled each had one active Pusher WebSocket and zero new sockets across the 25 messages. Development StrictMode initially created two connections and cleaned one per tab; this is not reported as two active connections. Room switching closed the previous socket, isolated the other room, and signout left zero active Pusher sockets in both tabs.
+- Real authenticated browser layout at container widths 599/600/601px produced 1/1/2 columns; drawer hidden/aria-expanded state matched. Authenticated axe WCAG A/AA checks found zero violations.
+- Lighthouse 13.6.0 accessibility snapshot of authenticated local Chat scored 100, with no failed audits. Full-page screenshots and tracing were disabled; no screenshot or report file was generated. This is a local DOM accessibility snapshot, not a production navigation/performance measurement or proof of complete WCAG compliance.
+- Temporary test users and their exact test messages/reel/signatures were removed; existing application data and the original MongoDB service were preserved. Production browser bundle check found neither the configured Pusher secret nor Firebase private key. Full existing suite remained 51/51, lint and build passed.
+
+Still pending: human Google popup completion, Atlas/hosting deployment and production checks, measured video 60fps/CLS, native WebMCP mutation and licensed source footage/full measured timeline. There is no deployed URL. No screenshot or evidence-report artifacts were created.
 
 Deployment blueprint is `hw3/render.yaml`: import from repo root, set the API and static frontend environment values, configure HTTPS origins, Firebase authorized domains and server Admin secret file, then run the real integration checks above. Hosting access was not provided, so the blueprint was prepared but not deployed. Follow each decomposition's explicit blockers; implementation checkboxes do not assert that external acceptance checks passed.
 

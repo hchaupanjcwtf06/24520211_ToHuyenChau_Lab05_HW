@@ -7,4 +7,5 @@ coverage/
 *serviceAccount*.json
 *credentials*.json
 .work/
+.local-data/
 task.md

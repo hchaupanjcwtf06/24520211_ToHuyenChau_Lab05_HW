@@ -25,3 +25,7 @@ Implementation groups consolidate the original 18 tasks into 12 meaningful commi
 
 Final shared documentation records all actual homework commit hashes/messages in README and actual defects in AI_FAILURE_AUDIT. Final repository regression after HW3 cursor correction: 51/51 tests passed in 21 files, lint passed. Repository pattern scan found no credential matches in Git history and no tracked local .env or task.md; this is a pattern check, not a guarantee about all possible secrets. UTF-8 headings/status text normalized without changing requirements.
 
+- [x] 13 User-supplied configuration follow-up: repair local Admin credential path, reuse/adapt Exercise 3 persistent replica-set/development launcher, isolate HW database from standalone service, and verify actual Firebase ID-token protected endorsements with real MongoDB and Pusher. Eight parallel same-voter requests: one success/seven conflicts; cross-alias duplicate rejected; second voter increments to two. Test users/reel/signatures/messages removed after checks. Original commits preserved, this is an additional genuine setup/integration commit after the initial delivery.
+
+Current credentials are accepted by Firebase/Pusher; local replica set is ready. Google provider initialization and authorized local domains checked; human Google popup completion, media and hosting/native integration remain pending. Existing 51-test suite, lint and build pass. See root README for exact current live-check results rather than treating the initial credential blockers above as current.
+
