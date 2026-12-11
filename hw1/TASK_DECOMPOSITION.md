@@ -1,8 +1,8 @@
-# HW1 — Telemetry reels
+﻿# HW1 â€” Telemetry reels
 
 Source: supplied task.md section 2 (PDF unavailable pending user input). Each numbered implementation batch below is a meaningful commit; update this file in each batch. Shared repository, own hw1 directory. No screenshots.
 
-- [ ] 01 Safe React 19 / Express 5 foundation and configuration (HW1-01).
+- [x] 01 Safe React 19 / Express 5 foundation and configuration (HW1-01).
 - [ ] 02 Pure reducer, split contexts, theme and render isolation (HW1-02).
 - [ ] 03 Evidence schema, numeric metadata and indexes (HW1-03).
 - [ ] 04 Explicit synthetic provenance, repeatable seed/import (HW1-04).
@@ -18,3 +18,4 @@ Source: supplied task.md section 2 (PDF unavailable pending user input). Each nu
 Acceptance: 100dvh/native snap, observer threshold .75, guarded playback, thresholds 59.4/55, unavailable measurements explicit, immutable derived views, server identity SHA256(ip+uid), unique signature and atomic transaction, duplicate 409, both aliases, no raw IP persistence. Actual performance/provenance/auth verification requires real inputs.
 
 Blockers: PDF, Exercises source, verified case/media, Firebase/Atlas/Pusher/hosting credentials not supplied. Never mark these integrations verified without running them.
+
