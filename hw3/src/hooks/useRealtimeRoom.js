@@ -15,6 +15,7 @@ export function useRealtimeRoom(roomId, dispatch, getToken, createPusher = (key,
   current.current = { getToken, createPusher };
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
+  const [realtimeError, setRealtimeError] = useState('');
   const [retry, setRetry] = useState(0);
   useEffect(() => {
     let active = true;
@@ -31,8 +32,10 @@ export function useRealtimeRoom(roomId, dispatch, getToken, createPusher = (key,
     };
     setStatus('loading');
     setError('');
+    setRealtimeError('');
     const key = import.meta.env.VITE_PUSHER_KEY;
-    if (key) {
+    if (key && import.meta.env.VITE_PUSHER_CLUSTER) {
+      try {
       socket = current.current.createPusher(key, {
         cluster: import.meta.env.VITE_PUSHER_CLUSTER,
         channelAuthorization: { customHandler: async ({ socketId, channelName }, callback) => {
@@ -45,10 +48,16 @@ export function useRealtimeRoom(roomId, dispatch, getToken, createPusher = (key,
       channel = socket.subscribe(channelFor(roomId));
       channel.bind(CHAT_EVENT, (message) => { if (active) dispatch({ type: 'merge', roomId, messages: [message] }); });
       channel.bind('pusher:subscription_succeeded', () => { if (active) void load(); });
-      channel.bind('pusher:subscription_error', () => { if (active) setError('Realtime authorization failed. Retry or sign in again.'); });
+      channel.bind('history-reconcile', () => { if (active) void load(); });
+      channel.bind('pusher:subscription_error', () => { if (active) setRealtimeError('Realtime authorization failed. Retry or sign in again.'); });
+      } catch {
+        channel?.unbind_all(); socket?.unsubscribe(channelFor(roomId)); socket?.disconnect();
+        channel = undefined; socket = undefined;
+        setRealtimeError('Realtime connection failed. History remains available; retry to reconnect.');
+      }
     }
     void load();
     return () => { active = false; controller?.abort(); channel?.unbind_all(); socket?.unsubscribe(channelFor(roomId)); socket?.disconnect(); };
   }, [roomId, dispatch, retry]);
-  return { status, error, realtimeAvailable: Boolean(import.meta.env.VITE_PUSHER_KEY), retry: () => setRetry((value) => value + 1) };
+  return { status, error: error || realtimeError, realtimeAvailable: Boolean(import.meta.env.VITE_PUSHER_KEY && import.meta.env.VITE_PUSHER_CLUSTER), retry: () => setRetry((value) => value + 1) };
 }

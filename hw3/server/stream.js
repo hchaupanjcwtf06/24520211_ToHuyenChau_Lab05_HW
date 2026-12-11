@@ -35,6 +35,12 @@ export function startChatStream({ Message, pusher, onStatus = () => {}, retryMs 
         void recover(current);
       });
       current.on('close', () => { void recover(current); });
+      if (failures > 0) {
+        // A fresh stream cannot replay events before its creation. Ask connected
+        // clients to merge persisted history after any watcher recovery.
+        void pusher.trigger(ROOMS.map((room) => channelFor(room.id)), 'history-reconcile', {})
+          .catch(() => recover(current));
+      }
       report('watching');
     } catch { void recover(stream); }
   }

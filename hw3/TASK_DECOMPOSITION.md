@@ -1,24 +1,27 @@
-# HW3 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Multi-room realtime chat
+# HW3 - Multi-room realtime chat
 
-Source: supplied task.md section 4 (PDF unavailable pending user input). Update this file per implementation commit. Shared HW1 auth, HW2 tools; HW3 code stays in hw3. No screenshots.
+Source: task.md section 4, supplied by user. Original PDF and prior Exercises were unavailable; implementation follows supplied consolidated contracts. Each step corresponds to a substantive implementation commit; the decomposition was committed first. No screenshots.
 
 - [x] 01 Two allowed rooms and pure deduplicating reducer (HW3-01).
-- [x] 02 Validated message model, identity and indexes (HW3-02).
-- [x] 03 Modular Google authentication UI/session integration (HW3-03).
-- [x] 04 Bearer guard and scoped history API (HW3-04/05).
-- [x] 05 Authenticated creation and private Pusher authorization (HW3-06/07).
+- [x] 02 Bounded message model, identity fields and indexes (HW3-02).
+- [x] 03 Shared modular Google authentication session UI (HW3-03).
+- [x] 04 Verified Bearer guard and room-scoped bounded history (HW3-04/05).
+- [x] 05 Server-identity message creation and private channel authorization (HW3-06/07).
 - [x] 06 Scoped insert-only Change Stream fanout (HW3-08).
-- [x] 07 Single-watcher recovery and shutdown (HW3-09).
-- [x] 08 Stable realtime hook and history reconciliation (HW3-10/11).
-- [x] 09 Accessible composer, message UI and consent actions (HW3-12/13).
-- [x] 10 Container drawer, keyboard/focus and motion/contrast (HW3-14/15).
-- [x] 11 Auth/isolation/recovery/socket lifecycle tests (HW3-16).
-- [ ] 12 Production runtime/deployment config, final checks/docs/audit (HW3-17/18/19).
+- [x] 07 Single-watcher bounded recovery, resume token and shutdown (HW3-09).
+- [x] 08 Stable realtime hook, abort cleanup and ID-based history reconciliation (HW3-10/11).
+- [x] 09 Accessible composer, two-room navigation and escaped message UI (HW3-12/13).
+- [x] 10 Container drawer, hidden/aria-expanded synchronization, keyboard focus, motion and contrast CSS (HW3-14/15).
+- [x] 11 Auth/isolation/recovery and mocked 25-event lifecycle tests (HW3-16).
+- [x] 12 Deployment blueprint, real local replica-set integration, recovery reconciliation and final checks prepared (HW3-17/19).
+- [ ] External production deployment and authenticated production measurements (HW3-18).
 
-Acceptance: two isolated rooms, server-derived identity, protected history/write/private auth, Change Stream sole fanout on chat-message, one socket across messages with complete cleanup, 600px container query, 44px controls, contrast >=4.5:1. Actual 25-message WebSocket stress and Lighthouse >=95 require measurement; no invented score or deployment URL.
+Canonical room IDs: community-appeal and hen-ho. Private channels: private-room-{roomId}. Message event: chat-message. Change Stream is the sole message fanout; history-reconcile is a recovery control event. All signed-in members may access both rooms. History and creation require a verified token; body identity and role spoofing is rejected.
 
-Blockers: Atlas/replica set, Firebase, Pusher, authorized hosting/test accounts pending. Deployment cannot be marked complete without real access and verification.
-Implementation: history and message creation routes share the verified identity guard; channel authorization allows only the two private rooms.
-Agent mutation contract: only HW2 three required tools; drafts remain staged and never auto-send chat. No prior sendSupportMessage exists to preserve.
-Drawer uses native hidden state and synchronized aria-expanded; 600px container boundary, 44px controls, #161F30/#F8FAFC bubbles. Lighthouse and real 599/600/601px browser measurement remain pending.
-Validation: npm.cmd test -- hw3/tests: 11 tests passed; npx.cmd eslint hw3: passed. These are schema checks, mocked HTTP persistence/Pusher streams and jsdom UI/hook lifecycle tests. Mock 25 events preserves one factory call; this is not a measured production WebSocket count.
+No prior sendSupportMessage exists. HW2 preserves its exact three required tools; staging an appeal never sends chat. Human composer submits directly as an explicit user action.
+
+Validation: npm.cmd test -- hw3: 13 tests passed, including real local MongoMemoryReplSet persistence and Change Stream delivery for 25 distinct scoped messages with mocked Pusher transport. npx.cmd eslint hw3 passed. Production Vite build passed (Rollup removed upstream Zod annotation comments).
+
+Remaining external gates: real Firebase Google sign-in/authorized domains, Atlas and Pusher credentials, authorized hosting, measured 25-message real WebSocket stress, actual 599/600/601px browser inspection and Lighthouse Accessibility >=95. CSS contains the exact 600px container query, >=44px controls, reduced motion and #161F30/#F8FAFC bubbles; browser measurements are not claimed. Deployment URL: unavailable, not deployed.
+
+Deployment blueprint: hw3/render.yaml, repository root working directory, separate Node API and static frontend. Configure runtime secrets outside Git, Firebase Admin as hosting secret file with GOOGLE_APPLICATION_CREDENTIALS path, browser public VITE_* at build time, CLIENT_ORIGIN to frontend HTTPS origin, VITE_API_BASE_URL to backend HTTPS origin; add frontend domain in Firebase authorized domains. Blueprint is prepared, not provider-validated or deployed. See root README for setup and demo steps.

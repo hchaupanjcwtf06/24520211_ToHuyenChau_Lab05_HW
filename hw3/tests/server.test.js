@@ -68,6 +68,7 @@ describe('controlled change stream',()=>{
   streams[0].emit('error',new Error('offline')); streams[0].emit('close');
   await vi.advanceTimersByTimeAsync(10);
   expect(watch).toHaveBeenCalledTimes(2); expect(watch.mock.calls[1][1]).toEqual({resumeAfter:'resume'});
+  expect(pusher.trigger).toHaveBeenCalledWith(['private-room-community-appeal','private-room-hen-ho'],'history-reconcile',{});
   await handle.stop(); await vi.advanceTimersByTimeAsync(1000);
   expect(watch).toHaveBeenCalledTimes(2); expect(streams[1].close).toHaveBeenCalledTimes(1);
   vi.useRealTimers();

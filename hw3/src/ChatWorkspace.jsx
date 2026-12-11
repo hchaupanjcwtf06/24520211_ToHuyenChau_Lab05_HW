@@ -31,7 +31,7 @@ function ActiveChat({ session }) {
     <section aria-label={room.name}>
       <h2>{room.name}</h2><p>{room.subtitle}</p>
       {!feed.realtimeAvailable && <p role="status">Realtime service is not configured. History and manual refresh remain available.</p>}
-      {feed.status === 'loading' && <p role="status">Loading messages…</p>}
+      {feed.status === 'loading' && <p role="status">Loading messages...</p>}
       {feed.error && <p role="alert">{feed.error}</p>}
       <button type="button" onClick={feed.retry}>Refresh messages</button>
       <ol className="chat-messages" aria-live="polite" aria-relevant="additions" aria-label="Room messages">
@@ -42,7 +42,7 @@ function ActiveChat({ session }) {
         <label htmlFor="chat-message">Message to {room.name}</label>
         <textarea id="chat-message" value={text} onChange={(event) => setText(event.target.value)} maxLength={2000} required rows={3} aria-describedby="chat-hint" />
         <p id="chat-hint">Maximum 2,000 characters. Your Google display name is shown with your message.</p>
-        <button type="submit" disabled={pending || !text.trim()}>{pending ? 'Sending…' : 'Send message'}</button>
+        <button type="submit" disabled={pending || !text.trim()}>{pending ? 'Sending...' : 'Send message'}</button>
         {sendError && <p role="alert">{sendError}</p>}
       </form>
     </section>
