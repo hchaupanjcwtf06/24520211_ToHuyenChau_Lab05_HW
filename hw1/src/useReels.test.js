@@ -1,0 +1,4 @@
+import {it,expect,vi} from 'vitest';
+import {deriveReels,loadReels} from './useReels.js';
+it('filters before slicing and clamps out of range pages',()=>{const data=Array.from({length:7},(_,i)=>({_id:String(i),players:[i%2?'TanVuu':'Himass'],stage:'Final'}));expect(deriveReels(data,{player:'Himass',page:9})).toMatchObject({total:4,currentPage:2,items:[data[6]]});expect(deriveReels(data,{stage:'Unknown'}).total).toBe(0);});
+it('loads collection once without double pagination and carries abort signal',async()=>{const signal=new AbortController().signal;const fetcher=vi.spyOn(globalThis,'fetch').mockResolvedValueOnce({ok:true,json:async()=>({items:[{_id:'1'}],totalPages:2})}).mockResolvedValueOnce({ok:true,json:async()=>({items:[{_id:'2'}],totalPages:2})});expect(await loadReels(signal)).toHaveLength(2);expect(fetcher.mock.calls[0][1].signal).toBe(signal);fetcher.mockRestore();});
