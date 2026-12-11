@@ -6,7 +6,7 @@ Source: supplied task.md section 4 (PDF unavailable pending user input). Update 
 - [x] 02 Validated message model, identity and indexes (HW3-02).
 - [x] 03 Modular Google authentication UI/session integration (HW3-03).
 - [x] 04 Bearer guard and scoped history API (HW3-04/05).
-- [ ] 05 Authenticated creation and private Pusher authorization (HW3-06/07).
+- [x] 05 Authenticated creation and private Pusher authorization (HW3-06/07).
 - [ ] 06 Scoped insert-only Change Stream fanout (HW3-08).
 - [ ] 07 Single-watcher recovery and shutdown (HW3-09).
 - [ ] 08 Stable realtime hook and history reconciliation (HW3-10/11).
@@ -18,3 +18,4 @@ Source: supplied task.md section 4 (PDF unavailable pending user input). Update 
 Acceptance: two isolated rooms, server-derived identity, protected history/write/private auth, Change Stream sole fanout on chat-message, one socket across messages with complete cleanup, 600px container query, 44px controls, contrast >=4.5:1. Actual 25-message WebSocket stress and Lighthouse >=95 require measurement; no invented score or deployment URL.
 
 Blockers: Atlas/replica set, Firebase, Pusher, authorized hosting/test accounts pending. Deployment cannot be marked complete without real access and verification.
+Implementation: history and message creation routes share the verified identity guard; channel authorization allows only the two private rooms.
