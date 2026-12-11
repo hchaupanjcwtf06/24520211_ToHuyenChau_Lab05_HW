@@ -1,9 +1,28 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '../../hw1/src/auth.jsx';
 import { createCopilotApi } from './api.js';
 import { readSchema } from './agent/schemas.js';
 import { useCopilotTools } from './agent/useCopilotTools.js';
 import './copilot.css';
+
+function ApprovalDialog({ confirmation, finish }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    const previous = document.activeElement;
+    const element = dialog.current;
+    if (!element.open) element.showModal();
+    return () => {
+      queueMicrotask(() => { if (!element.isConnected) { confirmation.resolve(false); previous?.focus(); } });
+    };
+  }, [confirmation]);
+  return <dialog ref={dialog} aria-labelledby="draft-confirm-title" onCancel={event => { event.preventDefault(); finish(false); }}>
+    <h3 id="draft-confirm-title">Approve private draft staging?</h3>
+    <p>Only a private review draft will be saved. Nothing will be published or sent.</p>
+    <pre>{JSON.stringify(confirmation.payload, null, 2)}</pre>
+    <button autoFocus onClick={() => finish(false)}>Cancel</button>
+    <button onClick={() => finish(true)}>Approve staging</button>
+  </dialog>;
+}
 
 export default function Copilot() {
   const { getToken, user } = useAuth();
@@ -53,12 +72,6 @@ export default function Copilot() {
     {busy && <p role="status">Loading…</p>}
     {error && <p role="alert">{error}</p>}
     {output && <pre tabIndex={0} aria-label="Copilot result">{JSON.stringify(output, null, 2)}</pre>}
-    {confirmation && <dialog open aria-labelledby="draft-confirm-title">
-      <h3 id="draft-confirm-title">Approve private draft staging?</h3>
-      <p>Only a private review draft will be saved. Nothing will be published or sent.</p>
-      <pre>{JSON.stringify(confirmation.payload, null, 2)}</pre>
-      <button autoFocus onClick={() => { confirmation.resolve(false); setConfirmation(null); }}>Cancel</button>
-      <button onClick={() => { confirmation.resolve(true); setConfirmation(null); }}>Approve staging</button>
-    </dialog>}
+    {confirmation && <ApprovalDialog confirmation={confirmation} finish={approved => { confirmation.resolve(approved); setConfirmation(null); }} />}
   </section>;
 }
