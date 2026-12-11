@@ -1,8 +1,11 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
+import express from 'express';
+import request from 'supertest';
 import Message from '../server/models/Message.js';
 import { startChatStream } from '../server/stream.js';
+import { createChatRouter } from '../server/router.js';
 let replica, watcher;
 beforeAll(async()=>{replica=await MongoMemoryReplSet.create({replSet:{count:1}});await mongoose.connect(replica.getUri(),{dbName:'hw3_isolated_test',monitorCommands:true});await Message.init();});
 afterAll(async()=>{await watcher?.stop();await mongoose.disconnect();await replica?.stop();});
@@ -20,3 +23,28 @@ it('persists 25 real MongoDB messages and fans out each ID to its own room exact
  for(const item of messages)expect(item.channel).toBe(`private-room-${item.payload.roomId}`);
  expect(await Message.countDocuments()).toBe(25);
 },30000);
+it('paginates tied timestamps through the real room API with no missing or repeated IDs', async()=>{
+ await watcher.stop();
+ await Message.deleteMany({});
+ const timestamp=new Date('2026-01-01T00:00:00.000Z');
+ const values=Array.from({length:7},(_,index)=>({roomId:'community-appeal',senderUid:'test',senderName:'Test',role:'member',text:`Tied ${index}`,createdAt:timestamp,updatedAt:timestamp}));
+ const inserted=await Message.collection.insertMany(values);
+ await Message.collection.insertOne({roomId:'hen-ho',senderUid:'test',senderName:'Test',role:'member',text:'Other room',createdAt:timestamp,updatedAt:timestamp});
+ const app=express();
+ app.use('/api/v2',createChatRouter({Message,verifyFirebaseToken:(_req,_res,next)=>next()}));
+ const received=[];
+ let cursor={};
+ do {
+  const response=await request(app).get('/api/v2/rooms/community-appeal/messages').query({limit:2,...cursor}).expect(200);
+  expect(response.body.messages.every(message=>message.roomId==='community-appeal')).toBe(true);
+  received.push(...response.body.messages.map(message=>message._id));
+  cursor=response.body.nextCursor;
+  expect(Boolean(cursor)).toBe(response.body.hasMore);
+ } while(cursor);
+ expect(received).toHaveLength(7);
+ expect(new Set(received)).toEqual(new Set(Object.values(inserted.insertedIds).map(String)));
+ await request(app).get('/api/v2/rooms/community-appeal/messages').query({beforeId:String(inserted.insertedIds[0])}).expect(400);
+ await request(app).get('/api/v2/rooms/community-appeal/messages').query({before:timestamp.toISOString(),beforeId:'bad'}).expect(400);
+ const legacy=await request(app).get('/api/v2/rooms/community-appeal/messages').query({before:timestamp.toISOString()}).expect(200);
+ expect(legacy.body.messages).toEqual([]);
+});

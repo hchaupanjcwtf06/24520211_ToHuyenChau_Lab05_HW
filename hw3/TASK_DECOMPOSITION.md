@@ -20,8 +20,10 @@ Canonical room IDs: community-appeal and hen-ho. Private channels: private-room-
 
 No prior sendSupportMessage exists. HW2 preserves its exact three required tools; staging an appeal never sends chat. Human composer submits directly as an explicit user action.
 
-Validation: npm.cmd test -- hw3: 13 tests passed, including real local MongoMemoryReplSet persistence and Change Stream delivery for 25 distinct scoped messages with mocked Pusher transport. npx.cmd eslint hw3 passed. Production Vite build passed (Rollup removed upstream Zod annotation comments).
+Validation: npm.cmd test -- hw3: 14 tests passed, including real local MongoMemoryReplSet persistence and Change Stream delivery for 25 distinct scoped messages with mocked Pusher transport. npx.cmd eslint hw3 passed. Production Vite build passed (Rollup removed upstream Zod annotation comments).
 
 Remaining external gates: real Firebase Google sign-in/authorized domains, Atlas and Pusher credentials, authorized hosting, measured 25-message real WebSocket stress, actual 599/600/601px browser inspection and Lighthouse Accessibility >=95. CSS contains the exact 600px container query, >=44px controls, reduced motion and #161F30/#F8FAFC bubbles; browser measurements are not claimed. Deployment URL: unavailable, not deployed.
 
 Deployment blueprint: hw3/render.yaml, repository root working directory, separate Node API and static frontend. Configure runtime secrets outside Git, Firebase Admin as hosting secret file with GOOGLE_APPLICATION_CREDENTIALS path, browser public VITE_* at build time, CLIENT_ORIGIN to frontend HTTPS origin, VITE_API_BASE_URL to backend HTTPS origin; add frontend domain in Firebase authorized domains. Blueprint is prepared, not provider-validated or deployed. See root README for setup and demo steps.
+
+Final corrective commit 13: history pagination now accepts beforeId paired with before; nextCursor returns {before,beforeId} when more documents exist, ordered by createdAt then _id. beforeId without before or malformed IDs return 400. Legacy before-only requests keep exclusive timestamp semantics and can omit tied timestamps; use returned compound cursor for complete traversal. Real replica-set regression traverses seven identical-timestamp messages in pages of two without gaps, duplicates or room leaks.
