@@ -1,0 +1,8 @@
+.copilot { max-width: 64rem; margin: auto; padding: 1rem; }
+.copilot input { display: block; min-height: 44px; width: min(100%, 32rem); box-sizing: border-box; }
+.copilot button { min-width: 44px; min-height: 44px; padding: .65rem 1rem; cursor: pointer; }
+.copilot-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.copilot :focus-visible { outline: 3px solid #1669d3; outline-offset: 3px; }
+.copilot pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #161f30; color: #f8fafc; padding: 1rem; }
+.copilot dialog { position: fixed; inset: 10% 1rem auto; max-width: 42rem; max-height: 75dvh; overflow: auto; z-index: 10; border: 2px solid; background: #fff; color: #161f30; }
+@media (prefers-reduced-motion: reduce) { .copilot * { animation: none; transition: none; } }
