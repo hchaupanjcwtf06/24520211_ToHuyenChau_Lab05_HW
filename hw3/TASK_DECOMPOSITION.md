@@ -33,3 +33,10 @@ Supplied-configuration follow-up (same integration commit as HW1 local runtime):
 - [x] Deployment request preparation: simplify Render blueprint to one free Node web service serving React and API on one HTTPS origin, include frontend build dependencies, Node 22, explicit region, secret-file path, and public/server environment entries. Default CORS origin resolves Render's actual external URL; regression checks the allowed origin and rejection of unrelated origins. Local lint/build and focused deployment-route tests pass.
 - Final preparation verification: full suite 52/52 passed in 21 files, lint and production build passed. This is the fourteenth substantive HW3 commit after the initial delivery and live-service follow-up; no deployment success is inferred from these local checks.
 - [ ] Create Render service, configure Atlas/secret file, register the actual domain with Firebase, and verify deployed health/auth/realtime. User selected Render + Atlas; API credential and actual Atlas URI requested in ignored .env.deploy. No deployment has occurred while those values are absent.
+
+Provision-first instruction, 2026-12-11:
+- [x] Authenticate supplied Render API key and validate Blueprint against Render API (valid true).
+- [x] Create new service lab05-24520211-hw / srv-dce0s0tbedkc73amspc0, Free plan, Singapore; preserve ai-clinic (before/after metadata unchanged, zero mutation calls to its resource).
+- [x] Retrieve actual service outbound CIDRs: 74.220.52.0/24 and 74.220.60.0/24, shared ranges. Record assigned URL https://lab05-24520211-hw.onrender.com without claiming successful app availability.
+- [ ] User allowlists both CIDRs in Atlas and replaces the password placeholder in ignored .env.deploy with the real database-user password.
+- [ ] Configure usable Atlas URI on the new service, finish Firebase domain setup, deploy and verify live health/auth/realtime. Initial build is not a passing production check; database connection is intentionally pending per requested provisioning order.
