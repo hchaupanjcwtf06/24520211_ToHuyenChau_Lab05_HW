@@ -1,11 +1,11 @@
-# HW1 Ã¢â‚¬â€ Telemetry reels
+# HW1 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Telemetry reels
 
 Source: supplied task.md section 2 (PDF unavailable pending user input). Each numbered implementation batch below is a meaningful commit; update this file in each batch. Shared repository, own hw1 directory. No screenshots.
 
 - [x] 01 Safe React 19 / Express 5 foundation and configuration (HW1-01).
 - [x] 02 Pure reducer, split contexts, theme and render isolation (HW1-02).
 - [x] 03 Evidence schema, numeric metadata and indexes (HW1-03).
-- [ ] 04 Explicit synthetic provenance, repeatable seed/import (HW1-04).
+- [x] 04 Explicit synthetic provenance, repeatable seed/import (HW1-04).
 - [ ] 05 Validated pagination/filter API and safe errors (HW1-05).
 - [ ] 06 Firebase modular client and Admin identity guard (HW1-06).
 - [ ] 07 Unique signature model and transactional endpoint aliases (HW1-07/08).
