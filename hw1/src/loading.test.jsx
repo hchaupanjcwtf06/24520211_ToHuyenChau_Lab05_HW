@@ -1,0 +1,6 @@
+// @vitest-environment jsdom
+import {it,expect,vi} from 'vitest';
+import {renderHook,waitFor} from '@testing-library/react';
+import {useReels} from './useReels.js';
+it('aborts on unmount and ignores a late response even if transport ignores abort',async()=>{let resolve;const fetcher=vi.spyOn(globalThis,'fetch').mockImplementation(()=>new Promise(r=>{resolve=r;}));const dispatch=vi.fn();const hook=renderHook(()=>useReels(dispatch));const signal=fetcher.mock.calls[0][1].signal;hook.unmount();expect(signal.aborted).toBe(true);resolve({ok:true,json:async()=>({items:[{_id:'stale'}],totalPages:1})});await new Promise(r=>setTimeout(r,0));expect(dispatch).not.toHaveBeenCalled();fetcher.mockRestore();});
+it('retries errors and only accepts the current request',async()=>{const fetcher=vi.spyOn(globalThis,'fetch').mockRejectedValueOnce(new Error('Offline')).mockResolvedValueOnce({ok:true,json:async()=>({items:[],totalPages:0})});const dispatch=vi.fn();const hook=renderHook(()=>useReels(dispatch));await waitFor(()=>expect(hook.result.current.status).toBe('error'));const {act}=await import('@testing-library/react');act(()=>hook.result.current.retry());await waitFor(()=>expect(hook.result.current.status).toBe('ready'));expect(dispatch).toHaveBeenCalledExactlyOnceWith({type:'loaded',value:[]});hook.unmount();fetcher.mockRestore();});
