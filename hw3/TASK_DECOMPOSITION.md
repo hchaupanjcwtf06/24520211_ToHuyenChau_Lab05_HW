@@ -9,7 +9,7 @@ Source: supplied task.md section 4 (PDF unavailable pending user input). Update 
 - [x] 05 Authenticated creation and private Pusher authorization (HW3-06/07).
 - [x] 06 Scoped insert-only Change Stream fanout (HW3-08).
 - [x] 07 Single-watcher recovery and shutdown (HW3-09).
-- [ ] 08 Stable realtime hook and history reconciliation (HW3-10/11).
+- [x] 08 Stable realtime hook and history reconciliation (HW3-10/11).
 - [ ] 09 Accessible composer, message UI and consent actions (HW3-12/13).
 - [ ] 10 Container drawer, keyboard/focus and motion/contrast (HW3-14/15).
 - [ ] 11 Auth/isolation/recovery/socket lifecycle tests (HW3-16).
